@@ -1,0 +1,2040 @@
+/* ==========================================================================
+   WFH-T4 Dashboard Showcase CSS
+   ========================================================================== */
+
+/* Design Variables */
+:root {
+    --primary-color: #f97316; /* Warm orange accent from the task sheet */
+    --primary-hover: #ea580c;
+    --bg-darkest: #090d16;
+    --bg-dark: #0f172a;
+    --bg-card: #1e293b;
+    --bg-input: #334155;
+    --text-light: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --accent-blue: #3b82f6;
+    --accent-green: #10b981;
+    --accent-purple: #8b5cf6;
+    --accent-pink: #ec4899;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-glow: 0 0 15px rgba(249, 115, 22, 0.25);
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-darkest);
+    color: var(--text-light);
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-darkest);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100vw;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 320px;
+    background-color: var(--bg-dark);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: transform var(--transition-normal);
+}
+
+.sidebar-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 24px;
+    color: var(--primary-color);
+    filter: drop-shadow(var(--shadow-glow));
+}
+
+.logo-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--text-light) 30%, var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.meta-card {
+    margin: 16px 24px;
+    padding: 16px;
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.meta-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.meta-label {
+    color: var(--text-muted);
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 11px;
+}
+.badge-task { background-color: rgba(249, 115, 22, 0.15); color: var(--primary-color); border: 1px solid rgba(249, 115, 22, 0.3); }
+.badge-batch { background-color: rgba(59, 130, 246, 0.15); color: var(--accent-blue); border: 1px solid rgba(59, 130, 246, 0.3); }
+.badge-deadline { background-color: rgba(139, 92, 246, 0.15); color: var(--accent-purple); border: 1px solid rgba(139, 92, 246, 0.3); }
+.badge-marks { background-color: rgba(16, 185, 129, 0.15); color: var(--accent-green); border: 1px solid rgba(16, 185, 129, 0.3); }
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 16px 24px;
+}
+
+/* Accordion Module Groups */
+.module-group {
+    margin-bottom: 8px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid transparent;
+    transition: border-color var(--transition-fast);
+}
+
+.module-group:hover {
+    border-color: rgba(249, 115, 22, 0.2);
+}
+
+.module-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    background-color: rgba(30, 41, 59, 0.6);
+    border: none;
+    color: var(--text-light);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.module-header:hover {
+    background-color: var(--bg-card);
+}
+
+.module-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.module-num {
+    font-size: 10px;
+    background-color: var(--bg-input);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--text-muted);
+}
+
+.chevron {
+    font-size: 11px;
+    color: var(--text-muted);
+    transition: transform var(--transition-normal);
+}
+
+.module-group .task-list {
+    list-style: none;
+    display: none;
+    background-color: rgba(15, 23, 42, 0.4);
+    padding: 4px 0;
+    border-top: 1px solid rgba(51, 65, 85, 0.3);
+}
+
+/* Expand state */
+.module-header[aria-expanded="true"] .chevron {
+    transform: rotate(180deg);
+}
+
+.module-header[aria-expanded="true"] + .task-list {
+    display: block;
+}
+
+/* Task Navigation Items */
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 24px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.task-item:hover {
+    color: var(--text-light);
+    background-color: rgba(51, 65, 85, 0.2);
+}
+
+.task-num {
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+    color: var(--primary-color);
+    background-color: rgba(249, 115, 22, 0.08);
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.task-item.active {
+    color: var(--text-light);
+    background-color: rgba(249, 115, 22, 0.1);
+    font-weight: 600;
+    border-left: 3px solid var(--primary-color);
+    padding-left: 21px;
+}
+
+/* Workspace Layout */
+.main-workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.workspace-header {
+    height: 72px;
+    background-color: var(--bg-dark);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+}
+
+.sidebar-toggle {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+}
+
+.header-task-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-module-badge {
+    background-color: rgba(249, 115, 22, 0.12);
+    color: var(--primary-color);
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(249, 115, 22, 0.2);
+}
+
+.header-task-info h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Viewport Controls */
+.viewport-controls {
+    display: flex;
+    background-color: var(--bg-card);
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.vp-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all var(--transition-fast);
+}
+
+.vp-btn:hover {
+    color: var(--text-light);
+}
+
+.vp-btn.active {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Workspace Body split into Stage and Inspector */
+.workspace-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 450px;
+    overflow: hidden;
+}
+
+/* Live Preview Stage */
+.preview-panel {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-darkest);
+    padding: 24px;
+    overflow: hidden;
+}
+
+.preview-bar {
+    height: 36px;
+    background-color: var(--bg-dark);
+    border-radius: 8px 8px 0 0;
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 6px;
+}
+
+.preview-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+.preview-dot:nth-child(1) { background-color: #ef4444; }
+.preview-dot:nth-child(2) { background-color: #eab308; }
+.preview-dot:nth-child(3) { background-color: #22c55e; }
+
+.preview-title {
+    margin-left: 12px;
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.preview-stage {
+    flex: 1;
+    background-color: #121824;
+    border: 1px solid var(--border-color);
+    border-radius: 0 0 8px 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+    padding: 24px;
+    position: relative;
+}
+
+/* Viewport Sizers */
+.viewport-wrapper {
+    background-color: white;
+    color: #1e293b;
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    height: 100%;
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: auto;
+    position: relative;
+}
+
+.viewport-wrapper[data-viewport-size="desktop"] {
+    width: 100%;
+    height: 100%;
+}
+
+.viewport-wrapper[data-viewport-size="tablet"] {
+    width: 768px;
+    height: 95%;
+}
+
+.viewport-wrapper[data-viewport-size="mobile"] {
+    width: 375px;
+    height: 90%;
+}
+
+.preview-content-area {
+    min-height: 100%;
+    width: 100%;
+    position: relative;
+}
+
+/* Inspector Panel */
+.inspector-panel {
+    background-color: var(--bg-dark);
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.inspector-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    background-color: rgba(15, 23, 42, 0.3);
+}
+
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    padding: 18px 0;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all var(--transition-fast);
+}
+
+.tab-btn:hover {
+    color: var(--text-light);
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.tab-btn.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    background-color: var(--bg-dark);
+}
+
+.inspector-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.tab-pane {
+    display: none;
+    height: 100%;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+/* Requirements UI */
+.requirements-box h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-light);
+    border-left: 3px solid var(--primary-color);
+    padding-left: 10px;
+}
+
+.requirements-box p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+}
+
+.req-checklist {
+    list-style: none;
+    margin-bottom: 28px;
+}
+
+.req-checklist li {
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 12px;
+    font-size: 13.5px;
+    color: var(--text-light);
+}
+
+.req-checklist li::before {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    color: var(--accent-green);
+    font-size: 12px;
+}
+
+.concepts-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.concept-tag {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* Code Inspector styling */
+.code-box {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.copy-code-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    z-index: 10;
+}
+
+.copy-code-btn:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.code-box pre {
+    flex: 1;
+    background-color: var(--bg-darkest);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    overflow: auto;
+    font-family: 'Fira Code', monospace;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #e2e8f0;
+}
+
+/* Responsive Viewports for Shell */
+@media (max-width: 1200px) {
+    .workspace-body {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 380px;
+    }
+    .inspector-panel {
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    .sidebar-toggle {
+        display: block;
+    }
+    .viewport-controls {
+        display: none;
+    }
+}
+
+
+/* ==========================================================================
+   TASK-SPECIFIC CSS RULES (SCOPED)
+   ========================================================================== */
+
+/* Task 1: Student Profile Page */
+.task-1-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 380px;
+    background-color: #f1f5f9;
+    padding: 24px;
+    font-family: 'Outfit', sans-serif;
+}
+.task-1-wrapper .profile-card {
+    background: #ffffff;
+    border: 4px double #ea580c;
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+    width: 290px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+}
+.task-1-wrapper .profile-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin-bottom: 16px;
+    object-fit: cover;
+    border: 3px solid #f97316;
+}
+.task-1-wrapper h2 {
+    color: #0f172a;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.task-1-wrapper .roll-num {
+    color: #f97316;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+.task-1-wrapper p {
+    color: #475569;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+/* Task 2: Online Resume */
+.task-2-wrapper {
+    background-color: #f8fafc;
+    padding: 32px 24px;
+    font-family: Arial, sans-serif;
+}
+.task-2-wrapper .resume-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+.task-2-wrapper header {
+    border-bottom: 2px solid #3b82f6;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+}
+.task-2-wrapper h1 {
+    color: #1e3a8a;
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+.task-2-wrapper .contact-info {
+    color: #64748b;
+    font-size: 13px;
+}
+.task-2-wrapper h2 {
+    color: #1e293b;
+    font-size: 18px;
+    border-left: 4px solid #3b82f6;
+    padding-left: 10px;
+    margin: 20px 0 10px 0;
+}
+.task-2-wrapper p {
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.task-2-wrapper ul {
+    margin-left: 20px;
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.6;
+}
+
+/* Task 3: Restaurant Menu */
+.task-3-wrapper {
+    background-color: #fafaf9;
+    padding: 24px;
+    font-family: 'Georgia', serif;
+}
+.task-3-wrapper h1 {
+    text-align: center;
+    color: #7c2d12;
+    margin-bottom: 24px;
+    font-size: 28px;
+    border-bottom: 2px dashed #fed7aa;
+    padding-bottom: 12px;
+}
+.task-3-wrapper .menu-category {
+    font-size: 20px;
+    color: #c2410c;
+    margin: 20px 0 12px;
+    font-style: italic;
+}
+.task-3-wrapper .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding: 10px;
+    border-radius: 8px;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.task-3-wrapper .menu-item:hover {
+    transform: scale(1.02);
+    background-color: #fff7ed;
+}
+.task-3-wrapper .menu-item img {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+.task-3-wrapper .item-details {
+    flex: 1;
+}
+.task-3-wrapper .item-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #431407;
+}
+.task-3-wrapper .item-price {
+    font-family: monospace;
+    font-weight: bold;
+    color: #ea580c;
+}
+
+/* Task 4: Product Information Card */
+.task-4-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 380px;
+    background-color: #f3f4f6;
+    padding: 24px;
+}
+.task-4-wrapper .product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    width: 280px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+.task-4-wrapper .product-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+.task-4-wrapper .product-info {
+    padding: 16px;
+}
+.task-4-wrapper .product-brand {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #9ca3af;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.task-4-wrapper .product-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 8px;
+}
+.task-4-wrapper .rating {
+    display: flex;
+    color: #fbbf24;
+    font-size: 12px;
+    gap: 2px;
+    margin-bottom: 12px;
+}
+.task-4-wrapper .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.task-4-wrapper .price {
+    font-size: 18px;
+    font-weight: 800;
+    color: #111827;
+}
+.task-4-wrapper .cart-btn {
+    background: #111827;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.task-4-wrapper .cart-btn:hover {
+    background: #374151;
+}
+
+/* Task 5: College Notice Board */
+.task-5-wrapper {
+    background-color: #fffbeb;
+    padding: 32px 24px;
+    font-family: sans-serif;
+}
+.task-5-wrapper .board {
+    max-width: 500px;
+    margin: 0 auto;
+    background: #fff;
+    border: 3px solid #d97706;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+.task-5-wrapper h2 {
+    color: #78350f;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+.task-5-wrapper .notice {
+    border-left: 4px solid #b45309;
+    padding: 12px 16px;
+    background-color: #fffbeb;
+    margin-bottom: 16px;
+    border-radius: 0 8px 8px 0;
+}
+.task-5-wrapper .notice.urgent {
+    border-left-color: #dc2626;
+    background-color: #fef2f2;
+}
+.task-5-wrapper .notice-date {
+    font-size: 11px;
+    font-weight: bold;
+    color: #6b7280;
+}
+.task-5-wrapper .notice-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 4px 0;
+}
+.task-5-wrapper .notice.urgent .notice-title {
+    color: #991b1b;
+}
+
+/* Task 6: Five Info Cards */
+.task-6-wrapper {
+    background-color: #f8fafc;
+    padding: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+}
+.task-6-wrapper .info-card {
+    background: white;
+    border-radius: 8px;
+    box-sizing: border-box;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+/* Cards with varying margin, padding, border, widths & heights */
+.task-6-wrapper .card-1 { width: 140px; height: 140px; padding: 12px; border: 1px solid #cbd5e1; margin: 4px; }
+.task-6-wrapper .card-2 { width: 160px; height: 160px; padding: 24px; border: 3px solid #64748b; margin: 8px; }
+.task-6-wrapper .card-3 { width: 180px; height: 180px; padding: 16px; border: 1px dashed #3b82f6; margin: 12px; }
+.task-6-wrapper .card-4 { width: 150px; height: 150px; padding: 8px; border: 5px double #10b981; margin: 0px; }
+.task-6-wrapper .card-5 { width: 170px; height: 170px; padding: 20px; border: 2px solid #f59e0b; margin: 16px; }
+.task-6-wrapper h4 { margin-bottom: 6px; font-size: 14px; color: #1e293b; }
+.task-6-wrapper p { font-size: 12px; color: #64748b; }
+
+/* Task 7: Business Card */
+.task-7-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 380px;
+    background-color: #f3f4f6;
+    padding: 24px;
+}
+.task-7-wrapper .biz-card {
+    width: 320px;
+    height: 180px;
+    background: #1e293b;
+    color: white;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.task-7-wrapper .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.task-7-wrapper .logo {
+    width: 32px;
+    height: 32px;
+    background: #f97316;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+.task-7-wrapper .details {
+    text-align: right;
+}
+.task-7-wrapper h3 {
+    font-size: 18px;
+    font-weight: 700;
+}
+.task-7-wrapper .role {
+    font-size: 12px;
+    color: #94a3b8;
+}
+.task-7-wrapper .card-footer {
+    font-size: 11px;
+    color: #64748b;
+    border-top: 1px solid #334155;
+    padding-top: 8px;
+}
+
+/* Task 8: Login Form */
+.task-8-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 380px;
+    background-color: #f1f5f9;
+}
+.task-8-wrapper .login-box {
+    background: white;
+    padding: 36px;
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.06);
+    width: 310px;
+}
+.task-8-wrapper h2 {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 24px;
+    color: #0f172a;
+}
+.task-8-wrapper .input-group {
+    margin-bottom: 16px;
+}
+.task-8-wrapper input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+.task-8-wrapper button {
+    width: 100%;
+    padding: 12px;
+    background-color: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.task-8-wrapper button:hover {
+    background-color: #4338ca;
+}
+
+/* Task 9: Event Invitation Card */
+.task-9-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 380px;
+    background-color: #fafaf9;
+    padding: 24px;
+}
+.task-9-wrapper .invite-card {
+    background: white;
+    border: 2px solid #e7e5e4;
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    max-width: 320px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+.task-9-wrapper h4 {
+    text-transform: uppercase;
+    font-size: 11px;
+    color: #a8a29e;
+    letter-spacing: 2px;
+}
+.task-9-wrapper h2 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #44403c;
+    margin: 12px 0;
+}
+.task-9-wrapper .details {
+    font-size: 13.5px;
+    color: #78716c;
+    margin: 8px 0;
+}
+.task-9-wrapper .rsvp-btn {
+    margin-top: 18px;
+    background-color: #1c1917;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Task 10: Pricing Card */
+.task-10-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 380px;
+    background-color: #f8fafc;
+}
+.task-10-wrapper .pricing-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 32px;
+    width: 260px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+}
+.task-10-wrapper .plan-name {
+    font-weight: bold;
+    color: #64748b;
+    font-size: 14px;
+}
+.task-10-wrapper .price {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 12px 0;
+}
+.task-10-wrapper ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 24px;
+}
+.task-10-wrapper li {
+    font-size: 13.5px;
+    color: #475569;
+    margin: 8px 0;
+}
+.task-10-wrapper .buy-btn {
+    width: 100%;
+    padding: 10px;
+    background: #0f172a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Task 11: Fixed Navigation Bar */
+.task-11-wrapper {
+    position: relative;
+    padding-top: 60px;
+    background-color: #f1f5f9;
+    min-height: 380px;
+}
+.task-11-wrapper .fixed-nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    background-color: #1e293b;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 50;
+}
+.task-11-wrapper .fixed-nav h4 {
+    font-weight: bold;
+}
+.task-11-wrapper .fixed-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 16px;
+    font-size: 13px;
+}
+.task-11-wrapper .fixed-nav a {
+    color: #94a3b8;
+    text-decoration: none;
+}
+.task-11-wrapper .content {
+    padding: 24px;
+    font-size: 13.5px;
+}
+
+/* Task 12: Back to Top button */
+.task-12-wrapper {
+    position: relative;
+    min-height: 380px;
+    background-color: #f8fafc;
+    padding: 24px;
+    overflow-y: auto;
+}
+.task-12-wrapper .top-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Task 13: Notification Badge */
+.task-13-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 380px;
+    background-color: #f1f5f9;
+}
+.task-13-wrapper .icon-container {
+    position: relative;
+    font-size: 32px;
+    color: #475569;
+}
+.task-13-wrapper .badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background-color: #ef4444;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+/* Task 14: Image with text overlay */
+.task-14-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 380px;
+    background-color: #f3f4f6;
+}
+.task-14-wrapper .overlay-container {
+    position: relative;
+    width: 260px;
+    height: 180px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+.task-14-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.task-14-wrapper .badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: #ef4444;
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+.task-14-wrapper .title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: white;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Task 15: Sticky Navigation Bar */
+.task-15-wrapper {
+    height: 380px;
+    overflow-y: scroll;
+    background-color: #f8fafc;
+}
+.task-15-wrapper .banner {
+    background-color: #f43f5e;
+    color: white;
+    padding: 40px;
+    text-align: center;
+}
+.task-15-wrapper .sticky-nav {
+    position: sticky;
+    top: 0;
+    background-color: white;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 14px 20px;
+    z-index: 50;
+    display: flex;
+    gap: 16px;
+}
+.task-15-wrapper .sticky-nav a {
+    color: #475569;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+}
+.task-15-wrapper .content {
+    padding: 24px;
+    height: 600px;
+}
+
+/* Task 16: Responsive Navigation */
+.task-16-wrapper {
+    background-color: #f1f5f9;
+    padding: 12px;
+}
+.task-16-wrapper .flex-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 16px 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+.task-16-wrapper .logo {
+    font-weight: 800;
+    color: #0f172a;
+}
+.task-16-wrapper .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    font-size: 13.5px;
+}
+.task-16-wrapper .nav-links a {
+    text-decoration: none;
+    color: #475569;
+}
+@media (max-width: 480px) {
+    .task-16-wrapper .flex-nav {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+    .task-16-wrapper .nav-links {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+/* Task 17: Service Cards */
+.task-17-wrapper {
+    background-color: #f8fafc;
+    padding: 24px;
+}
+.task-17-wrapper .cards-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.task-17-wrapper .service-card {
+    flex: 1;
+    min-width: 120px;
+    background: white;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+.task-17-wrapper h4 {
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #0f172a;
+}
+.task-17-wrapper p {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Task 18: Employee Profile Cards */
+.task-18-wrapper {
+    background-color: #f1f5f9;
+    padding: 24px;
+}
+.task-18-wrapper .employees-flex {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.task-18-wrapper .emp-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    width: 180px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+}
+.task-18-wrapper img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    margin-bottom: 12px;
+}
+.task-18-wrapper h4 {
+    font-size: 14px;
+    color: #0f172a;
+}
+.task-18-wrapper .role {
+    font-size: 11px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+.task-18-wrapper .email {
+    font-size: 11px;
+    color: #3b82f6;
+}
+
+/* Task 19: Testimonial Section */
+.task-19-wrapper {
+    background-color: #f8fafc;
+    padding: 24px;
+}
+.task-19-wrapper .testimonials-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+}
+.task-19-wrapper .test-card {
+    background: white;
+    padding: 16px;
+    border-radius: 8px;
+    width: 240px;
+    border: 1px solid #e2e8f0;
+}
+.task-19-wrapper p {
+    font-size: 12px;
+    color: #475569;
+    font-style: italic;
+    margin-bottom: 12px;
+}
+.task-19-wrapper .author {
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* Task 20: Footer Layout */
+.task-20-wrapper {
+    background-color: #0f172a;
+    color: #94a3b8;
+    padding: 32px 24px;
+}
+.task-20-wrapper .footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+}
+.task-20-wrapper .footer-col {
+    min-width: 140px;
+}
+.task-20-wrapper h4 {
+    color: white;
+    margin-bottom: 12px;
+    font-size: 13.5px;
+}
+.task-20-wrapper ul {
+    list-style: none;
+    font-size: 12px;
+}
+.task-20-wrapper li {
+    margin-bottom: 8px;
+}
+
+/* Task 21: Photo Gallery Grid */
+.task-21-wrapper {
+    background-color: #f1f5f9;
+    padding: 24px;
+}
+.task-21-wrapper .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+.task-21-wrapper .gallery-item {
+    border-radius: 8px;
+    overflow: hidden;
+    height: 120px;
+}
+.task-21-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+@media (max-width: 768px) {
+    .task-21-wrapper .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 480px) {
+    .task-21-wrapper .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Task 22: Dashboard Grid Layout */
+.task-22-wrapper {
+    background-color: #f8fafc;
+    padding: 12px;
+}
+.task-22-wrapper .dash-grid {
+    display: grid;
+    grid-template-areas: 
+        "head head"
+        "side main"
+        "foot foot";
+    grid-template-columns: 100px 1fr;
+    grid-template-rows: 40px 180px 30px;
+    gap: 8px;
+}
+.task-22-wrapper .grid-head { grid-area: head; background: #3b82f6; color: white; display: flex; align-items: center; padding: 0 12px; font-weight: bold; font-size: 13px; }
+.task-22-wrapper .grid-side { grid-area: side; background: #64748b; color: white; padding: 8px; font-size: 11px; }
+.task-22-wrapper .grid-main { grid-area: main; background: white; padding: 12px; border: 1px solid #cbd5e1; font-size: 12px; }
+.task-22-wrapper .grid-foot { grid-area: foot; background: #1e293b; color: white; text-align: center; font-size: 10px; display: flex; align-items: center; justify-content: center; }
+
+/* Task 23: Magazine Layout */
+.task-23-wrapper {
+    background-color: #fafaf9;
+    padding: 24px;
+    font-family: Georgia, serif;
+}
+.task-23-wrapper .mag-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+}
+.task-23-wrapper .featured {
+    border-right: 1px solid #e7e5e4;
+    padding-right: 16px;
+}
+.task-23-wrapper .featured img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    margin-bottom: 12px;
+}
+.task-23-wrapper h3 { font-size: 18px; color: #1c1917; }
+.task-23-wrapper h4 { font-size: 13px; color: #78716c; margin-top: 8px; }
+
+/* Task 24: Student Dashboard */
+.task-24-wrapper {
+    background-color: #f1f5f9;
+    padding: 16px;
+}
+.task-24-wrapper .stud-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+}
+.task-24-wrapper .card {
+    background: white;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+.task-24-wrapper .title { font-size: 11px; color: #64748b; font-weight: bold; }
+.task-24-wrapper .value { font-size: 20px; font-weight: 800; color: #0f172a; margin-top: 6px; }
+
+/* Task 25: Admin Panel Grid */
+.task-25-wrapper {
+    background-color: #090d16;
+    padding: 20px;
+}
+.task-25-wrapper .admin-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+.task-25-wrapper .stat-box {
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 16px;
+    border-radius: 8px;
+    color: white;
+}
+
+/* Task 26: Loading Spinner */
+.task-26-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 280px;
+    background-color: #f8fafc;
+}
+.task-26-wrapper .spinner {
+    width: 45px;
+    height: 45px;
+    border: 4px solid #cbd5e1;
+    border-top: 4px solid #3b82f6;
+    border-radius: 50%;
+    animation: task26-spin 1s linear infinite;
+}
+@keyframes task26-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Task 27: Bouncing Ball */
+.task-27-wrapper {
+    position: relative;
+    height: 280px;
+    background-color: #1e293b;
+    overflow: hidden;
+}
+.task-27-wrapper .ball {
+    position: absolute;
+    left: 50%;
+    margin-left: -15px;
+    width: 30px;
+    height: 30px;
+    background-color: #f97316;
+    border-radius: 50%;
+    animation: task27-bounce 2s ease-in-out infinite alternate;
+}
+@keyframes task27-bounce {
+    0% { top: 20px; transform: scaleY(1) scaleX(1); }
+    90% { top: 230px; transform: scaleY(1) scaleX(1); }
+    100% { top: 235px; transform: scaleY(0.7) scaleX(1.3); }
+}
+
+/* Task 28: Rotating Logo */
+.task-28-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 280px;
+    background-color: #f1f5f9;
+}
+.task-28-wrapper .logo {
+    width: 60px;
+    height: 60px;
+    background-color: #8b5cf6;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    font-weight: 800;
+    transition: transform 0.5s ease;
+}
+.task-28-wrapper .logo:hover {
+    transform: rotate(360deg);
+}
+
+/* Task 29: Animated Progress Bar */
+.task-29-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+    background-color: #fafafa;
+    min-height: 280px;
+}
+.task-29-wrapper .bar-bg {
+    background-color: #e2e8f0;
+    height: 16px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.task-29-wrapper .bar-fill {
+    background: linear-gradient(90deg, #10b981, #34d399);
+    width: 0%;
+    height: 100%;
+    animation: task29-fill 2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+@keyframes task29-fill {
+    100% { width: 75%; }
+}
+
+/* Task 30: Typing Text Effect */
+.task-30-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 280px;
+    background-color: #0f172a;
+    color: #38bdf8;
+    font-family: monospace;
+}
+.task-30-wrapper .typing-txt {
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 2px solid #38bdf8;
+    width: 0%;
+    animation: task30-typing 3s steps(18) forwards, task30-blink 0.75s step-end infinite;
+}
+@keyframes task30-typing {
+    from { width: 0%; }
+    to { width: 17ch; }
+}
+@keyframes task30-blink {
+    from, to { border-color: transparent; }
+    50% { border-color: #38bdf8; }
+}
+
+/* Task 31: Image Zoom on Hover */
+.task-31-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 340px;
+    background-color: #f1f5f9;
+}
+.task-31-wrapper .card {
+    width: 240px;
+    height: 160px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+.task-31-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.task-31-wrapper .card:hover img {
+    transform: scale(1.15);
+}
+
+/* Task 32: Rotating Card */
+.task-32-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 340px;
+    background-color: #fafaf9;
+}
+.task-32-wrapper .card-3d {
+    width: 220px;
+    height: 140px;
+    background: #0f172a;
+    border-radius: 12px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    perspective: 1000px;
+}
+.task-32-wrapper .card-3d:hover {
+    transform: rotateY(180deg) rotateX(15deg);
+}
+
+/* Task 33: Button Hover FX */
+.task-33-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 340px;
+    background-color: #f8fafc;
+}
+.task-33-wrapper .btn-fx {
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    background-color: #3b82f6;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(59,130,246,0.1);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.task-33-wrapper .btn-fx:hover {
+    background-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px rgba(59,130,246,0.25);
+}
+
+/* Task 34: Flipping Product Card */
+.task-34-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 340px;
+    background-color: #f3f4f6;
+}
+.task-34-wrapper .flip-container {
+    perspective: 1000px;
+    width: 200px;
+    height: 240px;
+}
+.task-34-wrapper .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+.task-34-wrapper .flip-container:hover .flip-inner {
+    transform: rotateY(180deg);
+}
+.task-34-wrapper .face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+.task-34-wrapper .front { background: white; }
+.task-34-wrapper .back { background: #1e293b; color: white; transform: rotateY(180deg); }
+
+/* Task 35: Image Gallery Enlarge */
+.task-35-wrapper {
+    background-color: #f1f5f9;
+    padding: 24px;
+}
+.task-35-wrapper .enlarge-gallery {
+    display: flex;
+    gap: 8px;
+}
+.task-35-wrapper .gallery-box {
+    flex: 1;
+    height: 140px;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: flex 0.4s ease;
+}
+.task-35-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+.task-35-wrapper .gallery-box:hover {
+    flex: 2.5;
+}
+
+/* Task 36: Responsive Login Page */
+.task-36-wrapper {
+    min-height: 380px;
+    background-color: #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+.task-36-wrapper .login-card {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 12px;
+    padding: 32px;
+}
+@media (max-width: 480px) {
+    .task-36-wrapper { padding: 12px; }
+    .task-36-wrapper .login-card { padding: 20px; }
+}
+
+/* Task 37: Responsive Product Grid (5, 3, 1 col) */
+.task-37-wrapper {
+    background-color: #f8fafc;
+    padding: 24px;
+}
+.task-37-wrapper .resp-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+.task-37-wrapper .grid-item {
+    background: white;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 11px;
+}
+@media (max-width: 1024px) {
+    .task-37-wrapper .resp-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 480px) {
+    .task-37-wrapper .resp-grid { grid-template-columns: 1fr; }
+}
+
+/* Task 38: Responsive Portfolio */
+.task-38-wrapper {
+    background-color: #ffffff;
+    padding: 24px;
+    font-family: sans-serif;
+}
+.task-38-wrapper .grid-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+}
+.task-38-wrapper .sidebar-col {
+    background-color: #f8fafc;
+    padding: 16px;
+    border-radius: 8px;
+}
+@media (max-width: 768px) {
+    .task-38-wrapper .grid-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Task 39: Responsive College Site */
+.task-39-wrapper {
+    background-color: #f8fafc;
+}
+.task-39-wrapper header {
+    background: #0f172a;
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.task-39-wrapper .sections-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 24px;
+}
+.task-39-wrapper .content-col { flex: 2; min-width: 250px; }
+.task-39-wrapper .side-news { flex: 1; min-width: 200px; background: white; padding: 16px; border: 1px solid #e2e8f0; }
+
+/* Task 40: Responsive Admin Grid */
+.task-40-wrapper {
+    height: 380px;
+    display: grid;
+    grid-template-columns: 180px 1fr;
+}
+.task-40-wrapper .side-menu { background-color: #1e293b; color: white; padding: 20px; }
+.task-40-wrapper .main-view { background-color: #f8fafc; padding: 20px; }
+@media (max-width: 768px) {
+    .task-40-wrapper { grid-template-columns: 1fr; }
+    .task-40-wrapper .side-menu { display: none; }
+}
+
+/* Task 41: Navigation Links (:hover, :active, :visited) */
+.task-41-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 280px;
+    background-color: #f8fafc;
+}
+.task-41-wrapper ul { display: flex; gap: 24px; list-style: none; }
+.task-41-wrapper a { text-decoration: none; font-weight: bold; font-size: 15px; color: #4f46e5; transition: color 0.2s; }
+.task-41-wrapper a:hover { color: #f97316; }
+.task-41-wrapper a:active { color: #dc2626; }
+.task-41-wrapper a:visited { color: #6d28d9; }
+
+/* Task 42: Custom Buttons (::before, ::after) */
+.task-42-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 280px;
+    background-color: #f1f5f9;
+}
+.task-42-wrapper .custom-btn {
+    position: relative;
+    padding: 12px 28px;
+    background: transparent;
+    color: #0f172a;
+    border: 2px solid #0f172a;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    overflow: hidden;
+    transition: color 0.3s;
+    z-index: 1;
+}
+.task-42-wrapper .custom-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: #0f172a;
+    transition: left 0.3s;
+    z-index: -1;
+}
+.task-42-wrapper .custom-btn:hover {
+    color: white;
+}
+.task-42-wrapper .custom-btn:hover::before {
+    left: 0;
+}
+
+/* Task 43: Style First Letter (::first-letter) */
+.task-43-wrapper {
+    padding: 32px;
+    background-color: #ffffff;
+    max-width: 500px;
+    margin: 0 auto;
+}
+.task-43-wrapper p::first-letter {
+    font-family: Georgia, serif;
+    font-size: 3.5rem;
+    float: left;
+    margin-right: 8px;
+    margin-top: -4px;
+    color: #f97316;
+    font-weight: 800;
+}
+
+/* Task 44: Style First Line (::first-line) */
+.task-44-wrapper {
+    padding: 32px;
+    background-color: #ffffff;
+    max-width: 500px;
+    margin: 0 auto;
+}
+.task-44-wrapper p::first-line {
+    font-weight: bold;
+    color: #1e3a8a;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+}
+
+/* Task 45: Custom Checkbox using pseudo elements */
+.task-45-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 280px;
+    background-color: #f8fafc;
+}
+.task-45-wrapper .checkbox-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 15px;
+    user-select: none;
+    gap: 12px;
+}
+.task-45-wrapper .checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+.task-45-wrapper .checkmark {
+    position: relative;
+    height: 22px;
+    width: 22px;
+    background-color: #e2e8f0;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+.task-45-wrapper .checkbox-container:hover input ~ .checkmark {
+    background-color: #cbd5e1;
+}
+.task-45-wrapper .checkbox-container input:checked ~ .checkmark {
+    background-color: #3b82f6;
+}
+.task-45-wrapper .checkmark::after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 8px;
+    top: 4px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+}
+.task-45-wrapper .checkbox-container input:checked ~ .checkmark::after {
+    display: block;
+}

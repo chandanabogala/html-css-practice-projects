@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WFH-T4: CSS & HTML Task Showcase</title>
+    <meta name="description" content="An interactive showcase dashboard presenting all 45 tasks across 9 CSS and HTML modules from WFH-T4.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <span class="logo-icon"><i class="fa-solid fa-code"></i></span>
+                    <span class="logo-text">WFH-T4 Showcase</span>
+                </div>
+            </div>
+
+            <div class="meta-card">
+                <div class="meta-item"><span class="meta-label">Type:</span><span class="badge badge-task">Task</span></div>
+                <div class="meta-item"><span class="meta-label">Batch:</span><span class="badge badge-batch">Python-FSD</span></div>
+                <div class="meta-item"><span class="meta-label">Deadline:</span><span class="badge badge-deadline">Jun 27, 2026</span></div>
+                <div class="meta-item"><span class="meta-label">Marks:</span><span class="badge badge-marks">100</span></div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <!-- Modules will be dynamically inserted here by script.js, or hardcoded for SEO and performance -->
+                <div class="module-group" id="module-1">
+                    <button class="module-header" aria-expanded="true">
+                        <span class="module-title"><span class="module-num">M1</span> CSS Selectors & Basic Styling</span>
+                        <span class="chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <ul class="task-list">
+                        <li class="task-item active" data-task="1">
+                            <span class="task-num">1</span>
+                            <span class="task-name">Student Profile Page</span>
+                        </li>
+                        <li class="task-item" data-task="2">
+                            <span class="task-num">2</span>
+                            <span class="task-name">Online Resume</span>
+                        </li>
+                        <li class="task-item" data-task="3">
+                            <span class="task-num">3</span>
+                            <span class="task-name">Restaurant Menu</span>
+                        </li>
+                        <li class="task-item" data-task="4">
+                            <span class="task-num">4</span>
+                            <span class="task-name">Product Card</span>
+                        </li>
+                        <li class="task-item" data-task="5">
+                            <span class="task-num">5</span>
+                            <span class="task-name">College Notice Board</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group" id="module-2">
+                    <button class="module-header" aria-expanded="false">
+                        <span class="module-title"><span class="module-num">M2</span> CSS Box Model</span>
+                        <span class="chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <ul class="task-list">
+                        <li class="task-item" data-task="6">
+                            <span class="task-num">6</span>
+                            <span class="task-name">Five Info Cards</span>
+                        </li>
+                        <li class="task-item" data-task="7">
+                            <span class="task-num">7</span>
+                            <span class="task-name">Business Card</span>
+                        </li>
+                        <li class="task-item" data-task="8">
+                            <span class="task-num">8</span>
+                            <span class="task-name">Login Form</span>
+                        </li>
+                        <li class="task-item" data-task="9">
+                            <span class="task-num">9</span>
+                            <span class="task-name">Event Invitation Card</span>
+                        </li>
+                        <li class="task-item" data-task="10">
+                            <span class="task-num">10</span>
+                            <span class="task-name">Pricing Card</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group" id="module-3">
+                    <button class="module-header" aria-expanded="false">
+                        <span class="module-title"><span class="module-num">M3</span> CSS Position</span>
+                        <span class="chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <ul class="task-list">
+                        <li class="task-item" data-task="11">
+                            <span class="task-num">11</span>
+                            <span class="task-name">Fixed Navigation Bar</span>
+                        </li>
+                        <li class="task-item" data-task="12">
+                            <span class="task-num">12</span>
+                            <span class="task-name">Back to Top Button</span>
+                        </li>
+                        <li class="task-item" data-task="13">
+                            <span class="task-num">13</span>
+                            <span class="task-name">Notification Badge</span>
+                        </li>
+                        <li class="task-item" data-task="14">
+                            <span class="task-num">14</span>
+                            <span class="task-name">Image Text Overlay</span>
+                        </li>
+                        <li class="task-item" data-task="15">
+                            <span class="task-num">15</span>
+                            <span class="task-name">Sticky Navigation Bar</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group" id="module-4">
+                    <button class="module-header" aria-expanded="false">
+                        <span class="module-title"><span class="module-num">M4</span> Flexbox</span>
+                        <span class="chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <ul class="task-list">
+                        <li class="task-item" data-task="16">
+                            <span class="task-num">16</span>
+                            <span class="task-name">Responsive Navigation</span>
+                        </li>
+                        <li class="task-item" data-task="17">
+                            <span class="task-num">17</span>
+                            <span class="task-name">Service Cards</span>
+                        </li>
+                        <li class="task-item" data-task="18">
+                            <span class="task-num">18</span>
+                            <span class="task-name">Employee Profile Cards</span>
+                        </li>
+                        <li class="task-item" data-task="19">
+                            <span class="task-num">19</span>
+                            <span class="task-name">Testimonial Section</span>
+                        </li>
+                        <li class="task-item" data-task="20">
+                            <span class="task-num">20</span>
+                            <span class="task-name">Footer Layout</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group" id="module-5">
+                    <button class="module-header" aria-expanded="false">
+                        <span class="module-title"><span class="module-num">M5</span> CSS Grid</span>
+                        <span class="chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <ul class="task-list">
+                        <li class="task-item" data-task="21">
+                            <span class="task-num">21</span>
+                            <span class="task-name">Photo Gallery Grid</span>
+                        </li>
+                        <li class="task-item" data-task="22">
+                            <span class="task-num">22</span>
+                            <span class="task-name">Dashboard Layout</span>
+                        </li>
+                        <li class="task-item" data-task="23">
+                            <span class="task-num">23</span>
+                            <span class="task-name">Magazine Layout</span>
+                        </li>
+                        <li class="task-item" data-task="24">
+                            <span class="task-num">24</span>
+                            <span class="task-name">Student Dashboard</span>
+                        </li>
+                        <li class="task-item" data-task="25">
+                            <span class="task-num">25</span>
+                            <span class="task-name">Admin Grid Panel</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group" id="module-6">
+                    <button class="module-header" aria-expanded="false">
+                        <span class="module-title"><span class="module-num">M6</span> CSS Animation</span>
+                        <span class="chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <ul class="task-list">
+                        <li class="task-item" data-task="26">
+                            <span class="task-num">26</span>
+                            <span class="task-name">Loading Spinner</span>
+                        </li>
+                        <li class="task-item" data-task="27">
+                            <span class="task-num">27</span>
+                            <span class="task-name">Bouncing Ball</span>
+                        </li>
+                        <li class="task-item" data-task="28">
+                            <span class="task-num">28</span>
+                            <span class="task-name">Rotating Logo</span>
+                        </li>
+                        <li class="task-item" data-task="29">
+                            <span class="task-num">29</span>
+                            <span class="task-name">Animated Progress Bar</span>
+                        </li>
+                        <li class="task-item" data-task="30">
+                            <span class="task-num">30</span>
+                            <span class="task-name">Typing Text Effect</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group" id="module-7">
+                    <button class="module-header" aria-expanded="false">
+                        <span class="module-title"><span class="module-num">M7</span> CSS Transform & Transition</span>
+                        <span class="chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <ul class="task-list">
+                        <li class="task-item" data-task="31">
+                            <span class="task-num">31</span>
+                            <span class="task-name">Image Zoom on Hover</span>
+                        </li>
+                        <li class="task-item" data-task="32">
+                            <span class="task-num">32</span>
+                            <span class="task-name">Rotating Card</span>
+                        </li>
+                        <li class="task-item" data-task="33">
+                            <span class="task-num">33</span>
+                            <span class="task-name">Button Hover FX</span>
+                        </li>
+                        <li class="task-item" data-task="34">
+                            <span class="task-num">34</span>
+                            <span class="task-name">Flipping Product Card</span>
+                        </li>
+                        <li class="task-item" data-task="35">
+                            <span class="task-num">35</span>
+                            <span class="task-name">Image Gallery Enlarge</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group" id="module-8">
+                    <button class="module-header" aria-expanded="false">
+                        <span class="module-title"><span class="module-num">M8</span> Media Queries</span>
+                        <span class="chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <ul class="task-list">
+                        <li class="task-item" data-task="36">
+                            <span class="task-num">36</span>
+                            <span class="task-name">Responsive Login Page</span>
+                        </li>
+                        <li class="task-item" data-task="37">
+                            <span class="task-num">37</span>
+                            <span class="task-name">Responsive Product Grid</span>
+                        </li>
+                        <li class="task-item" data-task="38">
+                            <span class="task-num">38</span>
+                            <span class="task-name">Responsive Portfolio</span>
+                        </li>
+                        <li class="task-item" data-task="39">
+                            <span class="task-num">39</span>
+                            <span class="task-name">Responsive College Site</span>
+                        </li>
+                        <li class="task-item" data-task="40">
+                            <span class="task-num">40</span>
+                            <span class="task-name">Responsive Admin Grid</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group" id="module-9">
+                    <button class="module-header" aria-expanded="false">
+                        <span class="module-title"><span class="module-num">M9</span> Pseudo Classes & Elements</span>
+                        <span class="chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <ul class="task-list">
+                        <li class="task-item" data-task="41">
+                            <span class="task-num">41</span>
+                            <span class="task-name">Navigation Links</span>
+                        </li>
+                        <li class="task-item" data-task="42">
+                            <span class="task-num">42</span>
+                            <span class="task-name">Custom Buttons</span>
+                        </li>
+                        <li class="task-item" data-task="43">
+                            <span class="task-num">43</span>
+                            <span class="task-name">Style First Letter</span>
+                        </li>
+                        <li class="task-item" data-task="44">
+                            <span class="task-num">44</span>
+                            <span class="task-name">Style First Line</span>
+                        </li>
+                        <li class="task-item" data-task="45">
+                            <span class="task-num">45</span>
+                            <span class="task-name">Custom Checkbox</span>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-workspace">
+            <header class="workspace-header">
+                <button class="sidebar-toggle" id="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="header-task-info">
+                    <span id="current-module-badge" class="header-module-badge">Module 1</span>
+                    <h1 id="current-task-title">Task 1: Student Profile Page</h1>
+                </div>
+                <div class="viewport-controls">
+                    <button class="vp-btn active" data-viewport="desktop" title="Desktop View (100%)">
+                        <i class="fa-solid fa-desktop"></i>
+                    </button>
+                    <button class="vp-btn" data-viewport="tablet" title="Tablet View (768px)">
+                        <i class="fa-solid fa-tablet-screen-button"></i>
+                    </button>
+                    <button class="vp-btn" data-viewport="mobile" title="Mobile View (375px)">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="workspace-body">
+                <!-- Preview Panel -->
+                <div class="preview-panel">
+                    <div class="preview-bar">
+                        <span class="preview-dot"></span>
+                        <span class="preview-dot"></span>
+                        <span class="preview-dot"></span>
+                        <span class="preview-title" id="preview-url-bar">Live Preview — Task 1</span>
+                    </div>
+                    <div class="preview-stage" id="preview-stage-container">
+                        <!-- Preview wrapper that holds the custom content and dynamically injected HTML -->
+                        <div class="viewport-wrapper" id="viewport-frame">
+                            <div class="preview-content-area" id="preview-root">
+                                <!-- Dynamically injected task HTML goes here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info & Code Inspector Panel -->
+                <div class="inspector-panel">
+                    <div class="inspector-tabs">
+                        <button class="tab-btn active" data-tab="requirements">Requirements</button>
+                        <button class="tab-btn" data-tab="html-code">HTML Code</button>
+                        <button class="tab-btn" data-tab="css-code">CSS Code</button>
+                    </div>
+                    <div class="inspector-content">
+                        <!-- Requirements Tab -->
+                        <div class="tab-pane active" id="tab-pane-requirements">
+                            <div class="requirements-box">
+                                <h3>Description</h3>
+                                <p id="task-description">Create a webpage displaying a Student Profile Card.</p>
+                                
+                                <h3>Requirements Checklist</h3>
+                                <ul class="req-checklist" id="task-requirements-list">
+                                    <li>Apply different colors to headings and paragraphs.</li>
+                                    <li>Change font family.</li>
+                                    <li>Add border around the profile.</li>
+                                    <li>Center the content.</li>
+                                    <li>Add background color.</li>
+                                </ul>
+
+                                <h3>Concepts Covered</h3>
+                                <div class="concepts-flex" id="task-concepts-tags">
+                                    <span class="concept-tag">Selectors</span>
+                                    <span class="concept-tag">Color</span>
+                                    <span class="concept-tag">Background</span>
+                                    <span class="concept-tag">Fonts</span>
+                                    <span class="concept-tag">Text Alignment</span>
+                                    <span class="concept-tag">Border</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- HTML Code Tab -->
+                        <div class="tab-pane" id="tab-pane-html-code">
+                            <div class="code-box">
+                                <button class="copy-code-btn" id="copy-html-btn" title="Copy HTML Code"><i class="fa-regular fa-copy"></i> Copy</button>
+                                <pre><code class="language-html" id="html-code-block"><!-- HTML code snippet here --></code></pre>
+                            </div>
+                        </div>
+
+                        <!-- CSS Code Tab -->
+                        <div class="tab-pane" id="tab-pane-css-code">
+                            <div class="code-box">
+                                <button class="copy-code-btn" id="copy-css-btn" title="Copy CSS Code"><i class="fa-regular fa-copy"></i> Copy</button>
+                                <pre><code class="language-css" id="css-code-block">/* CSS code snippet here */</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script file containing all tasks and setup JS -->
+    <script src="script.js"></script>
+</body>
+</html>
